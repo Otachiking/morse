@@ -1,0 +1,71 @@
+Project Specification: Morse Interactive Web App
+
+Tech Stack
+
+Framework: React with Vite
+
+Styling: Tailwind CSS
+
+Icons: Google Material Symbols (Material Icons)
+
+State Management: React Hooks (useState, useEffect, useRef)
+
+APIs: Web Audio API (Sidetone), Web Vibrations API (Haptics)
+
+Core Features & UI Structure
+
+1. Header & Navigation
+
+Title: "Morse Interactive"
+
+Settings Toggle: Untuk mengatur Pitch Audio (Same pitch vs Different pitch) dan mengaktifkan/menonaktifkan Haptic Feedback.
+
+2. The Dichotomic Search Tree (Visual Utama)
+
+UI: Visualisasi diagram "Root Tree" berdasarkan logika Dichotomic Search (seperti gambar referensi).
+
+Responsivitas: Tree harus bersifat responsif. Di layar kecil, gunakan zoom/pan atau tampilkan cabang yang aktif saja secara dinamis agar tidak terlalu padat.
+
+Real-time Interaction: Saat user memasukkan input (Dot/Dash), node yang sesuai pada pohon harus "menyala" (highlight) secara instan untuk menunjukkan posisi karakter saat ini dalam struktur pohon.
+
+3. Interactive Input Methods (Main Page)
+
+Metode A: Spacebar Timing
+
+Short press (< 250ms) = Dot (.)
+
+Long press (> 250ms) = Dash (-)
+
+Idle (> 800ms) = Anggap satu huruf selesai (Character spacing).
+
+Idle (> 2000ms) = Anggap satu kata selesai (Word spacing).
+
+Metode B: Dual Control Keys
+
+Left Control = Instan Dot (.)
+
+Right Control = Instan Dash (-)
+
+Feedback: - Audio: Sidetone (700Hz standar). Jika mode "Different Pitch" aktif: Dot (800Hz), Dash (600Hz).
+
+Haptic: navigator.vibrate(50) untuk Dot, navigator.vibrate(200) untuk Dash.
+
+4. Translator Tab (Google Translate Style)
+
+Layout dua kolom/baris (Input & Output).
+
+Mode toggle: "Text to Morse" atau "Morse to Text".
+
+Fitur Clipboard: Tombol icon Google (content_copy) yang terletak strategis di pojok area output untuk menyalin hasil secara instan.
+
+Design Requirements
+
+Vibe: Modern, Clean, Dark Mode default.
+
+Interactivity: Ample whitespace, rounded corners (Tailwind rounded-lg atau lebih), dan transisi halus pada elemen visual tree.
+
+No Browser Alerts: Gunakan custom toast atau message box di dalam UI jika ada error.
+
+User Instructions for AI
+
+"Buatkan aplikasi utuh dalam satu file React (App.jsx) yang mengimplementasikan semua logika di atas. Pastikan Web Audio API diinisialisasi setelah interaksi pertama user untuk mematuhi kebijakan browser."
